@@ -99,13 +99,13 @@ function setupModuleSources() {
 function setJdkVersion() {
   if [ "x$JDK_MAJOR" == "x" ] ; then 
     JDK_MAJOR=8
-    if [[ -e "$JAVA/bin/jshell" || -e "$JAVA/bin/jshell.exe" ]] ; then
+    if [[ -e "$JAVA_DIR/bin/jshell" || -e "$JAVA_DIR/bin/jshell.exe" ]] ; then
       jshellScript="$(mktemp)"
       printf "System.out.print(Runtime.version().major())\n/exit" > "${jshellScript}"
       if [ "x$CYGWIN" == "xtrue" ] ; then
         jshellScript="$(cygpath -aw "${jshellScript}")"
       fi
-      JDK_MAJOR=$( "$JAVA/bin/jshell" "${jshellScript}" 2> /dev/null  | grep -v -e "Started recording"  -e "copy recording data to file"  -e "^$"  -e "\[" )
+      JDK_MAJOR=$( "$JAVA_DIR/bin/jshell" "${jshellScript}" 2> /dev/null  | grep -v -e "Started recording"  -e "copy recording data to file"  -e "^$"  -e "\[" )
       rm "${jshellScript}"
     fi
   fi
